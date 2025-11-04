@@ -220,9 +220,9 @@ export default function Home() {
             </button>
             <a
               target="_blank"
-              rel="noopener noreferrer"
-              href="https://drive.google.com/file/d/1Ecl2NVGrG1MQ9tUsF3o3lO0QeMEX_pv7/view?usp=sharing"
-              download="Shiv_Pratap_Resume.pdf"
+                rel="noopener noreferrer"
+                href="https://drive.google.com/file/d/1Ecl2NVGrG1MQ9tUsF3o3lO0QeMEX_pv7/view?usp=sharing"
+                download="Shiv_Pratap_Resume.pdf"
               className="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -271,7 +271,7 @@ export default function Home() {
               </p>
               <div className="flex gap-4 pt-4">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/shivPratap007"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 rounded-full bg-slate-800 dark:bg-slate-700 flex items-center justify-center text-white hover:bg-blue-600 transform hover:scale-110 transition-all duration-300"
@@ -299,7 +299,8 @@ export default function Home() {
                   </svg>
                 </a>
                 <a
-                  href="/resume.pdf"
+                  rel="noopener noreferrer"
+                  href="https://drive.google.com/file/d/1Ecl2NVGrG1MQ9tUsF3o3lO0QeMEX_pv7/view?usp=sharing"    
                   download="Shiv_Pratap_Resume.pdf"
                   className="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white hover:from-green-600 hover:to-emerald-600 transform hover:scale-110 transition-all duration-300"
                   title="Download Resume"
