@@ -105,16 +105,16 @@ export default function Home() {
   };
 
   const skills = [
-    { name: 'React', level: 90, color: 'from-blue-500 to-cyan-500', Icon: SiReact },
-    { name: 'TypeScript', level: 85, color: 'from-blue-600 to-indigo-600', Icon: SiTypescript },
-    { name: 'Next.js', level: 88, color: 'from-gray-800 to-black dark:from-gray-600 dark:to-gray-800', Icon: SiNextdotjs },
-    { name: 'Node.js', level: 80, color: 'from-green-500 to-emerald-500', Icon: SiNodedotjs },
-    { name: 'JavaScript', level: 92, color: 'from-yellow-500 to-orange-500', Icon: SiJavascript },
-    { name: 'Tailwind CSS', level: 92, color: 'from-teal-500 to-cyan-500', Icon: SiTailwindcss },
-    { name: 'Python', level: 75, color: 'from-blue-600 to-indigo-600', Icon: SiPython },
-    { name: 'MongoDB', level: 80, color: 'from-green-600 to-emerald-600', Icon: SiMongodb },
-    { name: 'Git', level: 85, color: 'from-orange-500 to-red-500', Icon: SiGit },
-    { name: 'Docker', level: 75, color: 'from-blue-400 to-cyan-400', Icon: SiDocker },
+    { name: 'React', level: 90, color: 'from-blue-500 to-cyan-500', Icon: SiReact, rating: 4 },
+    { name: 'TypeScript', level: 85, color: 'from-blue-600 to-indigo-600', Icon: SiTypescript, rating: 3 },
+    { name: 'Next.js', level: 88, color: 'from-gray-800 to-black dark:from-gray-600 dark:to-gray-800', Icon: SiNextdotjs, rating: 5 },
+    { name: 'Node.js', level: 80, color: 'from-green-500 to-emerald-500', Icon: SiNodedotjs, rating: 3 },
+    { name: 'JavaScript', level: 92, color: 'from-yellow-500 to-orange-500', Icon: SiJavascript, rating: 4 },
+    { name: 'Tailwind CSS', level: 92, color: 'from-teal-500 to-cyan-500', Icon: SiTailwindcss, rating: 3 },
+    { name: 'Python', level: 75, color: 'from-blue-600 to-indigo-600', Icon: SiPython, rating: 3 },
+    { name: 'MongoDB', level: 80, color: 'from-green-600 to-emerald-600', Icon: SiMongodb, rating: 3 },
+    { name: 'Git', level: 85, color: 'from-orange-500 to-red-500', Icon: SiGit, rating: 3 },
+    { name: 'Docker', level: 75, color: 'from-blue-400 to-cyan-400', Icon: SiDocker, rating: 3 },
   ];
 
   const projects = [
@@ -126,25 +126,18 @@ export default function Home() {
       link: 'https://personal-finance-2yqk.vercel.app/',
     },
     {
-      title: 'Task Management App',
-      description: 'Collaborative task management with real-time updates and team collaboration features',
-      tech: ['React', 'TypeScript', 'Firebase'],
-      image: '📋',
-      link: '#',
-    },
-    {
       title: 'E-Commerce Platform',
       description: 'Full-stack e-commerce solution with payment integration and inventory management',
       tech: ['Next.js', 'Node.js', 'MongoDB'],
       image: '🛒',
-      link: '#',
+      link: 'https://giftginnie.in/',
     },
     {
-      title: 'Weather Dashboard',
-      description: 'Beautiful weather app with location-based forecasts and interactive charts',
-      tech: ['React', 'API Integration', 'Charts.js'],
+      title: 'Events Finder',
+      description: 'Helps to find nearby events',
+      tech: ['React', 'API Integration', ],
       image: '🌤️',
-      link: '#',
+      link: 'https://event-finder-three.vercel.app/',
     },
   ];
 
@@ -395,36 +388,23 @@ export default function Home() {
                           <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-1">
                             {skill.name}
                           </h3>
-                          <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-                            {skill.level}% Mastery
-                          </span>
-                        </div>
-                      </div>
-                      
-                      {/* Progress bar */}
-                      <div className="space-y-2">
-                        <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-4 overflow-hidden shadow-inner">
-                          <div
-                            className={`h-full bg-gradient-to-r ${skill.color} rounded-full transition-all duration-1000 ease-out animate-progress shadow-lg relative overflow-hidden`}
-                            style={{ width: `${skill.level}%` }}
-                          >
-                            <div className="absolute inset-0 bg-white/30 animate-shimmer"></div>
+                          <div className="flex items-center gap-2">
+                            <div className="flex gap-1">
+                              {[...Array(5)].map((_, i) => (
+                                <svg
+                                  key={i}
+                                  className={`w-4 h-4 ${i < skill.rating ? 'fill-yellow-400 text-yellow-400' : 'fill-slate-300 dark:fill-slate-600 text-slate-300 dark:text-slate-600'}`}
+                                  viewBox="0 0 20 20"
+                                >
+                                  <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                                </svg>
+                              ))}
+                            </div>
+                            <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">
+                              {skill.rating}/5
+                            </span>
                           </div>
                         </div>
-                        <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
-                          <span>Beginner</span>
-                          <span>Expert</span>
-                        </div>
-                      </div>
-                      
-                      {/* Decorative elements */}
-                      <div className="mt-4 flex gap-2">
-                        {[...Array(Math.floor(skill.level / 20))].map((_, i) => (
-                          <div
-                            key={i}
-                            className={`h-1 flex-1 rounded-full bg-gradient-to-r ${skill.color} opacity-60`}
-                          ></div>
-                        ))}
                       </div>
                     </div>
                   </div>
