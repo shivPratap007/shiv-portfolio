@@ -1,6 +1,18 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { 
+  SiReact, 
+  SiTypescript, 
+  SiNextdotjs, 
+  SiNodedotjs, 
+  SiJavascript, 
+  SiTailwindcss, 
+  SiPython, 
+  SiMongodb, 
+  SiGit, 
+  SiDocker 
+} from 'react-icons/si';
 
 export default function Home() {
   const [isVisible, setIsVisible] = useState(false);
@@ -8,6 +20,7 @@ export default function Home() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     setIsVisible(true);
@@ -26,9 +39,23 @@ export default function Home() {
           }
         }
       }
+
+      // Calculate scroll progress for skills section
+      const skillsSection = document.getElementById('skills');
+      if (skillsSection) {
+        const rect = skillsSection.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const sectionTop = rect.top;
+        const sectionHeight = rect.height;
+        
+        // Calculate progress: 0 when section enters viewport, 1 when fully scrolled past
+        const progress = Math.max(0, Math.min(1, (windowHeight - sectionTop) / (sectionHeight + windowHeight)));
+        setScrollProgress(progress);
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial call
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -78,14 +105,16 @@ export default function Home() {
   };
 
   const skills = [
-    { name: 'React', level: 90, color: 'from-blue-500 to-cyan-500' },
-    { name: 'TypeScript', level: 85, color: 'from-blue-600 to-indigo-600' },
-    { name: 'Next.js', level: 88, color: 'from-gray-800 to-black dark:from-gray-600 dark:to-gray-800' },
-    { name: 'Node.js', level: 80, color: 'from-green-500 to-emerald-500' },
-    { name: 'JavaScript', level: 92, color: 'from-yellow-500 to-orange-500' },
-    { name: 'Tailwind CSS', level: 92, color: 'from-teal-500 to-cyan-500' },
-    { name: 'Python', level: 75, color: 'from-blue-600 to-indigo-600' },
-    { name: 'MongoDB', level: 80, color: 'from-green-600 to-emerald-600' },
+    { name: 'React', level: 90, color: 'from-blue-500 to-cyan-500', Icon: SiReact },
+    { name: 'TypeScript', level: 85, color: 'from-blue-600 to-indigo-600', Icon: SiTypescript },
+    { name: 'Next.js', level: 88, color: 'from-gray-800 to-black dark:from-gray-600 dark:to-gray-800', Icon: SiNextdotjs },
+    { name: 'Node.js', level: 80, color: 'from-green-500 to-emerald-500', Icon: SiNodedotjs },
+    { name: 'JavaScript', level: 92, color: 'from-yellow-500 to-orange-500', Icon: SiJavascript },
+    { name: 'Tailwind CSS', level: 92, color: 'from-teal-500 to-cyan-500', Icon: SiTailwindcss },
+    { name: 'Python', level: 75, color: 'from-blue-600 to-indigo-600', Icon: SiPython },
+    { name: 'MongoDB', level: 80, color: 'from-green-600 to-emerald-600', Icon: SiMongodb },
+    { name: 'Git', level: 85, color: 'from-orange-500 to-red-500', Icon: SiGit },
+    { name: 'Docker', level: 75, color: 'from-blue-400 to-cyan-400', Icon: SiDocker },
   ];
 
   const projects = [
@@ -171,24 +200,36 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-4 animate-slide-up">
-            Full Stack Developer & UI/UX Enthusiast
+            Full Stack Developer & AI Enthusiast
           </p>
           <p className="text-lg text-slate-500 dark:text-slate-400 mb-8 animate-slide-up">
             Building modern web applications with cutting-edge technologies
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up-delay">
-            <button
+            {/* <button
               onClick={() => scrollToSection('projects')}
               className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
             >
               View My Work
-            </button>
+            </button> */}
             <button
               onClick={() => scrollToSection('contact')}
               className="px-8 py-4 border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 rounded-full font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/20 transform hover:scale-105 transition-all duration-300"
             >
               Get In Touch
             </button>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://drive.google.com/file/d/1Ecl2NVGrG1MQ9tUsF3o3lO0QeMEX_pv7/view?usp=sharing"
+              download="Shiv_Pratap_Resume.pdf"
+              className="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Download Resume
+            </a>
           </div>
           <div className="mt-16 animate-bounce">
             <button
@@ -257,6 +298,16 @@ export default function Home() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </a>
+                <a
+                  href="/resume.pdf"
+                  download="Shiv_Pratap_Resume.pdf"
+                  className="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-white hover:from-green-600 hover:to-emerald-600 transform hover:scale-110 transition-all duration-300"
+                  title="Download Resume"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </a>
               </div>
             </div>
             <div className="relative animate-fade-in-right">
@@ -300,35 +351,97 @@ export default function Home() {
       {/* Skills Section */}
       <section
         id="skills"
-        className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 bg-gradient-to-b from-transparent to-blue-50/50 dark:to-slate-900/50 transition-colors duration-300"
+        className="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-20 bg-gradient-to-b from-transparent to-blue-50/50 dark:to-slate-900/50 transition-colors duration-300 relative overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto w-full">
+        <div className="max-w-7xl mx-auto w-full">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Skills & Technologies
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skills.map((skill, index) => (
-              <div
-                key={skill.name}
-                className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-lg font-semibold text-slate-800 dark:text-slate-200">
-                    {skill.name}
-                  </span>
-                  <span className="text-sm font-medium text-slate-600 dark:text-slate-400">
-                    {skill.level}%
-                  </span>
-                </div>
-                <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+          
+          {/* Horizontal Scrolling Container */}
+          <div className="relative">
+            <div 
+              className="flex gap-6 overflow-x-auto pb-6 scrollbar-hide"
+              style={{
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+                WebkitOverflowScrolling: 'touch',
+              }}
+            >
+              {skills.map((skill, index) => {
+                // Calculate translateX based on scroll progress - smoother animation
+                const translateX = scrollProgress * (index * 50);
+                
+                return (
                   <div
-                    className={`h-full bg-gradient-to-r ${skill.color} rounded-full transition-all duration-1000 ease-out animate-progress`}
-                    style={{ width: `${skill.level}%` }}
-                  />
-                </div>
+                    key={skill.name}
+                    className="flex-shrink-0 w-80 bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xl hover:shadow-2xl transform transition-all duration-500 border border-slate-200 dark:border-slate-700 group relative overflow-hidden"
+                    style={{
+                      transform: `translateX(${translateX}px)`,
+                    }}
+                  >
+                    {/* Background gradient effect */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${skill.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
+                    
+                    {/* Card content */}
+                    <div className="relative z-10">
+                      {/* Icon and name */}
+                      <div className="flex items-center gap-4 mb-6">
+                        <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${skill.color} flex items-center justify-center text-white shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
+                          <skill.Icon className="w-8 h-8" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-1">
+                            {skill.name}
+                          </h3>
+                          <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                            {skill.level}% Mastery
+                          </span>
+                        </div>
+                      </div>
+                      
+                      {/* Progress bar */}
+                      <div className="space-y-2">
+                        <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-4 overflow-hidden shadow-inner">
+                          <div
+                            className={`h-full bg-gradient-to-r ${skill.color} rounded-full transition-all duration-1000 ease-out animate-progress shadow-lg relative overflow-hidden`}
+                            style={{ width: `${skill.level}%` }}
+                          >
+                            <div className="absolute inset-0 bg-white/30 animate-shimmer"></div>
+                          </div>
+                        </div>
+                        <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+                          <span>Beginner</span>
+                          <span>Expert</span>
+                        </div>
+                      </div>
+                      
+                      {/* Decorative elements */}
+                      <div className="mt-4 flex gap-2">
+                        {[...Array(Math.floor(skill.level / 20))].map((_, i) => (
+                          <div
+                            key={i}
+                            className={`h-1 flex-1 rounded-full bg-gradient-to-r ${skill.color} opacity-60`}
+                          ></div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            
+            {/* Scroll indicator */}
+            <div className="mt-8 text-center">
+              <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">
+                Scroll horizontally to see all skills
+              </p>
+              <div className="flex justify-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></div>
+                <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" style={{ animationDelay: '0.2s' }}></div>
+                <div className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" style={{ animationDelay: '0.4s' }}></div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -468,7 +581,7 @@ export default function Home() {
       <footer className="bg-slate-900 dark:bg-black text-white py-8 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-slate-400">
-            © {new Date().getFullYear()} Shiv. Built with Next.js and Tailwind CSS.
+            © {new Date().getFullYear()} Made with ❤️ by Shiv.
           </p>
         </div>
       </footer>

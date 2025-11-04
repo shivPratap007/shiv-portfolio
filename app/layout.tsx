@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Shiv | Full Stack Developer Portfolio",
   description: "Portfolio website of Shiv - Full Stack Developer specializing in React, Next.js, TypeScript, and modern web technologies",
+  icons: {
+    icon: '/icon.svg',
+    apple: '/apple-icon.svg',
+  },
 };
 
 export default function RootLayout({
